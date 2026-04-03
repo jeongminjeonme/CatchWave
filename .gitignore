@@ -45,3 +45,4 @@ crawler/venv/
 crawler/__pycache__/
 crawler/*.pyc
 crawler/.next/
+__pycache__/

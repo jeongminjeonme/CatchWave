@@ -17,7 +17,8 @@
 8. 소스 필터 null-safe 수정 (tags?. + 소스 라벨 매핑)
 
 **산출물**: AiAnalysis.tsx, backfill_summaries.py 신규. 9파일 수정. 빌드 통과.
-**다음 할 일**: 백필 완료 확인 → Vercel 배포
+**백필 결과**: 오늘 19건 요약 완료 (gemini-2.5-flash 일일 20회 제한), 나머지 ~227건은 크롤러 cron으로 매일 점진 처리
+**다음 할 일**: Vercel 배포 + GitHub Secrets 설정
 
 ---
 
