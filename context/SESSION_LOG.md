@@ -4,33 +4,59 @@
 
 ---
 
-## 2026-04-03
+## 2026-04-03 (세션 5) — QA 8건 버그 수정 + AI 백필
 
-**수행 작업**:
-1. /init-app으로 프로젝트 초기화 시작
-2. FDE 인터뷰 5단계 완료 (Pain Point, 기능, 스택, 데이터 모델, 제약사항)
-3. 설계 요약서 v1 → 기술 검증 → v2 (제로 코스트 아키텍처) 확정
-4. PRD v1.0 작성 (14개 섹션 + Phase 2 로드맵)
-5. PRD 보완: Gemini RPM 제한, ISR+SWR 혼합, URL UNIQUE, Fake Door UX 분기, RLS 보안
-6. TRD v1.0 작성 (13개 섹션: SQL 스키마, API 명세, 디렉토리 구조 등)
-7. TRD 보완: URL 정규화 로직 추가 (Materialized View/Activity Log 삭제는 미반영 판정)
-8. 하네스 환경 구축 (context/ 문서, CLAUDE.md, Git 초기화)
+**수행 작업**: v2 QA에서 발견된 8건 이슈 전부 수정
+1. 랜딩 CTA 로그인 분기 (page.tsx에 getUser 추가)
+2. AI 심층분석 15개 무료 (AiAnalysis.tsx 신규, localStorage 카운트)
+3. Gemini API 키 교체 + gemini-2.5-flash로 모델 변경 + 백필 스크립트
+4. TrendCard 썸네일 폴백 개선 (소스명+제목 텍스트, SOURCE 키 한국어 매칭)
+5. 좋아요 버튼 에러 핸들링 추가 (useLike.ts)
+6. 다크모드 수정 (globals.css custom-variant + layout.tsx body bg 제거)
+7. 브리핑 10개씩 페이지네이션 (더보기 버튼)
+8. 소스 필터 null-safe 수정 (tags?. + 소스 라벨 매핑)
 
-**주요 산출물**:
-- `context/PRD.md` (23KB) — 전체 요구사항
-- `context/TRD.md` (34KB) — 기술 설계서
-- `context/PROJECT_OVERVIEW.md` — 프로젝트 요약
-- `context/ARCHITECTURE.md` — 아키텍처 문서
-- `context/PROGRESS.md` — 로드맵 및 체크리스트
-- `context/DECISIONS.md` — ADR 12건
-- `CLAUDE.md` — 마스터 지시서
-- `.git/hooks/pre-commit` — 거버넌스 훅
+**산출물**: AiAnalysis.tsx, backfill_summaries.py 신규. 9파일 수정. 빌드 통과.
+**다음 할 일**: 백필 완료 확인 → Vercel 배포
 
-**주요 결정 (ADR)**:
-- 제로 코스트 아키텍처 ($0/월) 확정
-- 기술 검증 후 5대 결정 (Realtime 제거, 가지치기, Fake Door, GitHub Actions, Gemini Flash)
-- RLS 보안 정책, URL 정규화, Fake Door UX 분기 등 보완 사항 3건 추가
-- Materialized View / Activity Log 삭제는 MVP에서 불필요 판정
+---
 
-**다음 할 일**:
-- Step 1: Next.js 프로젝트 초기 세팅 + DESIGN.md 적용
+## 2026-04-03 (세션 4) — v2 리디자인 (6 Step)
+
+**수행 작업**: v2 전체 리디자인 구현 (댓글 버그 수정, DB 확장, 다크모드, 좋아요+공유, 랜딩+브리핑+캘린더, 대시보드 SNS)
+- likes/shares 테이블 + trending_articles 뷰 확장
+- ThemeProvider + 15개 컴포넌트 다크모드 마이그레이션
+- SocialBar (좋아요+공유+스크랩) korea.kr 스타일
+- 랜딩 페이지 (Hero+Features+Schedule+후기+CTA)
+- /briefing 분리 + NewsCalendar + Pro 게이트
+- 대시보드 TrendCard SNS 카드 그리드
+
+**산출물**: 10 신규 파일 + 22 수정 파일. 빌드 통과.
+
+---
+
+## 2026-04-03 (세션 3) — MVP 전체 구현
+
+**수행 작업**: Step 3~9 전체 구현 + 디자인 리뷰 수정
+- Supabase 프로젝트 생성 (CLI) + DB 마이그레이션
+- Google Cloud OAuth 자격증명 설정
+- Step 3: OAuth 로그인 → Step 4+5: 크롤러+메인 페이지 (병렬) → Step 6~9: 순차 구현
+- DESIGN.md 대비 디자인 수정 (shadow-as-border, 태그 색상 분류, 타이포그래피)
+
+**산출물**: MVP 30+ 파일, Supabase 프로젝트 `jkpbujhjtzjjcetvxzex`, GCP `catchwave-mvp`
+
+---
+
+## 2026-04-03 (세션 2) — Git + Step 2
+
+**수행 작업**: GitHub 레포 생성 + push, Step 2 (Supabase 스키마 + 클라이언트)
+
+**산출물**: GitHub `jeongminjeonme/CatchWave`, DB 마이그레이션 SQL, Supabase 클라이언트 3종
+
+---
+
+## 2026-04-03 (세션 1) — 프로젝트 초기화
+
+**수행 작업**: FDE 인터뷰 → 설계 검증 → PRD/TRD 작성 → 하네스 환경 구축 → Step 1
+
+**산출물**: PRD (23KB), TRD (34KB), DESIGN.md, 하네스 문서 6종, Next.js 초기 세팅

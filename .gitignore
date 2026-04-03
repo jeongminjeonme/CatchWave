@@ -44,3 +44,4 @@ next-env.d.ts
 crawler/venv/
 crawler/__pycache__/
 crawler/*.pyc
+crawler/.next/
